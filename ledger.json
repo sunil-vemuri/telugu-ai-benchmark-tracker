@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "description": "Append-only historical ledger of Telugu-language AI/LLM performance data points, gathered via periodic research. Each entry is dated by when it was RECORDED here (date_recorded), not necessarily when the underlying benchmark/paper was published (source_published). Never edit or delete past entries when refreshing \u2014 only append new ones, so this file itself is the historical record.",
+  "entries": [
+    {
+      "id": "milu-2024-gpt4o",
+      "date_recorded": "2026-12-26",
+      "source_published": "2024-11",
+      "type": "benchmark_score",
+      "benchmark": "MILU",
+      "benchmark_type": "Multi-task multiple-choice (11 Indic languages, 8 domains, exam-sourced questions)",
+      "scope": "Aggregate across 11 Indic languages (Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, English)",
+      "telugu_isolated": false,
+      "model": "GPT-4o",
+      "metric": "accuracy",
+      "value": 0.72,
+      "note": "Highest score in AI4Bharat's launch results. No public Telugu-only breakdown found. Models reportedly struggle more with culturally-specific content than STEM-style questions.",
+      "source_url": "https://arxiv.org/pdf/2411.02538",
+      "confidence": "medium \u2014 aggregate across languages, not Telugu-specific"
+    },
+    {
+      "id": "hintel-alignbench-2025-gap",
+      "date_recorded": "2026-12-26",
+      "source_published": "2025-11",
+      "type": "benchmark_score",
+      "benchmark": "HinTel-AlignBench",
+      "benchmark_type": "Vision-language QA (adapted VQAv2/RealWorldQA/CLEVR-Math + new JEE/VAANI sets), ~4,000 QA pairs per language",
+      "scope": "Hindi and Telugu specifically, English-aligned samples",
+      "telugu_isolated": true,
+      "model": "Aggregate across evaluated VLMs (incl. GPT-4.1, Gemini 2.5 Flash)",
+      "metric": "accuracy point-drop vs. English",
+      "value": 5.5,
+      "unit": "percentage points lower than English, averaged across 4 of 5 tasks",
+      "note": "Hindi showed a larger average drop (8.3 pts) on the same tasks. This is the only benchmark found so far that isolates Telugu performance directly rather than reporting an Indic-language-wide average.",
+      "source_url": "https://arxiv.org/abs/2511.15183",
+      "confidence": "high \u2014 Telugu-specific result"
+    },
+    {
+      "id": "telugu-en-translation-2025",
+      "date_recorded": "2026-12-26",
+      "source_published": "2025",
+      "type": "benchmark_score",
+      "benchmark": "Ad-hoc translation study (sentiment/semantic analysis of LLM and Google Translate outputs)",
+      "benchmark_type": "Telugu\u2194English machine translation quality",
+      "scope": "Telugu-English pair only, compared against a Google Translate baseline",
+      "telugu_isolated": true,
+      "model": "Gemini (ranked highest for Telugu-English); GPT-4o (close second)",
+      "metric": "qualitative ranking",
+      "value": null,
+      "note": "GPT-4o was reported as the most consistent model across languages overall, but Gemini specifically outperformed it on Telugu-English translation in this study. No single comparable numeric score was extracted.",
+      "source_url": "https://arxiv.org/html/2503.21393v1",
+      "confidence": "medium \u2014 single study, qualitative"
+    },
+    {
+      "id": "indicparam-2025-aggregate",
+      "date_recorded": "2026-12-26",
+      "source_published": "2025-12",
+      "type": "benchmark_score",
+      "benchmark": "IndicParam",
+      "benchmark_type": "Low-resource Indic language evaluation",
+      "scope": "Aggregate across a low-resource Indic language group",
+      "telugu_isolated": "unconfirmed \u2014 could not verify Telugu is in the tested low-resource group",
+      "model": "Gemini-2.5 / GPT-5 / Claude-4.5 / DeepSeek-3.2",
+      "metric": "accuracy",
+      "value": {
+        "Gemini-2.5": 0.549,
+        "GPT-5": 0.449,
+        "Claude-4.5": 0.42,
+        "DeepSeek-3.2": 0.416
+      },
+      "note": "The 'Claude-4.5' entry appears, per the search summary used to find this, to reference a Haiku-class model rather than Claude's flagship \u2014 treat with caution. Flagged for verification in the next refresh rather than treated as a confirmed Telugu data point.",
+      "source_url": "https://arxiv.org/pdf/2512.00333",
+      "confidence": "low \u2014 Telugu inclusion and model identity both unconfirmed"
+    },
+    {
+      "id": "claude-voice-telugu-2026-12",
+      "date_recorded": "2026-12-26",
+      "source_published": "2026-12-18",
+      "type": "product_milestone",
+      "product": "Claude (Anthropic)",
+      "description": "Claude's voice mode and dictation expanded to include Telugu, alongside Tamil, Marathi, Kannada, and Urdu.",
+      "note": "A capability/feature milestone, not a language-quality benchmark result. No published Telugu-specific quality benchmark for Claude models was found as of this date.",
+      "source_url": "https://www.business-standard.com/technology/tech-news/anthropic-expands-claude-s-voice-support-to-five-more-indian-languages-126121801300_1.html",
+      "confidence": "high \u2014 product announcement, directly reported"
+    }
+  ],
+  "known_gaps": [
+    "No publicly available Telugu-isolated benchmark result found for any Claude model.",
+    "No benchmark surveyed tests classical/literary/devotional-register Telugu (Puranas, Shatakalu, Keerthanas, etc.) \u2014 all existing benchmarks skew toward modern/conversational/exam-style/news-register Telugu.",
+    "Cross-source numbers are not directly comparable: different benchmarks, task types, and model versions. Trend tracking must be done per-benchmark, not as a single unified 'Telugu score.'"
+  ],
+  "benchmarks_tracked": [
+    {"name": "MILU", "task_type": "Multi-domain exam-style MCQ", "telugu_coverage": "yes, aggregate only", "link": "https://github.com/AI4Bharat/MILU"},
+    {"name": "IndicGenBench", "task_type": "Generative: QA, summarization, translation", "telugu_coverage": "yes, aggregate only", "link": "https://arxiv.org/abs/2404.16816"},
+    {"name": "IndicXTREME", "task_type": "Classic NLU: NLI, sentiment, NER", "telugu_coverage": "yes, aggregate only", "link": "https://arxiv.org/abs/2212.05409"},
+    {"name": "BELEBELE", "task_type": "Reading comprehension MCQ (human-written, FLORES-200-based)", "telugu_coverage": "yes, aggregate only", "link": "https://github.com/facebookresearch/belebele"},
+    {"name": "FLORES-200 / FLORES+", "task_type": "Machine translation (BLEU/chrF)", "telugu_coverage": "yes, aggregate only", "link": "https://github.com/facebookresearch/flores"},
+    {"name": "HinTel-AlignBench", "task_type": "Vision-language QA", "telugu_coverage": "yes, Telugu-isolated", "link": "https://arxiv.org/abs/2511.15183"},
+    {"name": "Indic LLM Arena", "task_type": "Crowdsourced human-preference arena, incl. code-switching", "telugu_coverage": "unconfirmed detail", "link": "https://www.analyticsvidhya.com/blog/2025/11/indic-llm-arena/"}
+  ]
+}
