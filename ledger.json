@@ -73,6 +73,51 @@
       "confidence": "low \u2014 Telugu inclusion and model identity both unconfirmed"
     },
     {
+      "id": "in22gen-chrf-llm-progression-2023-2024",
+      "date_recorded": "2026-12-26",
+      "source_published": "2023-12 (GPT-3.5 row); 2024-03 (GPT-4 row)",
+      "type": "benchmark_score",
+      "benchmark": "IN22-Gen",
+      "benchmark_type": "Machine translation, general-domain (Wikipedia + web text), chrF++ metric",
+      "scope": "Telugu only (tel_Telu), English\u2194Telugu both directions",
+      "telugu_isolated": true,
+      "model": "GPT-3.5-Turbo (0-shot) vs. GPT-4 (8-shot), same benchmark and metric",
+      "metric": "chrF++",
+      "value": {
+        "GPT-3.5-Turbo_0-shot_En-to-Telugu": 34.3,
+        "GPT-3.5-Turbo_0-shot_Telugu-to-En": 46.5,
+        "GPT-4_8-shot_En-to-Telugu": 41.0,
+        "GPT-4_8-shot_Telugu-to-En": 56.0,
+        "IndicTrans2_dedicated-MT_En-to-Telugu": 52.4,
+        "IndicTrans2_dedicated-MT_Telugu-to-En": 64.8
+      },
+      "note": "First real multi-generation trend point found: GPT-3.5-Turbo (0-shot) vs GPT-4 (8-shot) on the exact same benchmark+metric shows a genuine ~7-10 chrF++ point gain for Telugu between model generations (not just prompting differences \u2014 GPT-4 was also few-shot, which inflates the gain somewhat vs a true zero-shot comparison). Both still trail IndicTrans2, a dedicated Indic MT model, by 10+ points. GPT-3.5 and IndicTrans2 rows are exact published table values (IndicTrans2 paper, Table 26). GPT-4 rows are read off a bar chart (MEGAVERSE paper, Figure 27) since no numeric table was published for it \u2014 precision is \u00b1~1 chrF++ point. The chart-reading method was validated by confirming it reproduced the GPT-3.5 figures exactly before trusting the GPT-4 bars. No published chrF++/BLEU score on IN22 or FLORES-200 for GPT-4o, Gemini, or any Claude model was found as of this recording \u2014 this is itself a notable gap (see known_gaps).",
+      "source_url": "https://arxiv.org/pdf/2305.16307 (Table 26, IndicTrans2 paper, published in TMLR 12/2023); https://arxiv.org/pdf/2311.07463 (Figure 27, MEGAVERSE paper, Ahuja et al., NAACL 2024)",
+      "confidence": "high for GPT-3.5/IndicTrans2 rows (exact table values); medium for GPT-4 rows (chart-read, not tabulated)"
+    },
+    {
+      "id": "ntrex-chrf-dedicated-mt-progression-2020-2023",
+      "date_recorded": "2026-12-26",
+      "source_published": "2023-12 (retrospective comparison published in the IndicTrans2 paper; underlying NTREX test set is from 2022)",
+      "type": "benchmark_score",
+      "benchmark": "NTREX",
+      "benchmark_type": "Machine translation, news-domain, chrF++ metric",
+      "scope": "Telugu only (tel_Telu), English\u2192Telugu direction",
+      "telugu_isolated": true,
+      "model": "IndicTrans1 (2021) vs. NLLB-1.2B (2022) vs. IndicTrans2 (2023) vs. Google Translate / Azure Translate (2023 snapshot) \u2014 dedicated MT systems, not general-purpose LLMs",
+      "metric": "chrF++",
+      "value": {
+        "IndicTrans1_2021": 42.0,
+        "NLLB-1.2B_2022": 43.9,
+        "IndicTrans2_2023": 46.7,
+        "GoogleTranslate_2023snapshot": 46.8,
+        "AzureTranslate_2023snapshot": 43.8
+      },
+      "note": "Shows steady but modest (~1-2 point/year) improvement across successive dedicated Indic-MT model generations on a fixed news-domain test set, in contrast to the much larger jump seen on the LLM side (see in22gen-chrf-llm-progression-2023-2024). M2M-100 (2020), the oldest system in this comparison, was not evaluated for Telugu in this particular table (shown as unsupported/missing), so the trend here starts at 2021, not 2020. Not directly numerically comparable to the IN22-Gen figures above \u2014 different test set (NTREX vs IN22-Gen) and domain (news vs general/web).",
+      "source_url": "https://arxiv.org/pdf/2305.16307 (Table 29, IndicTrans2 paper)",
+      "confidence": "high \u2014 exact published table values"
+    },
+    {
       "id": "claude-voice-telugu-2026-12",
       "date_recorded": "2026-12-26",
       "source_published": "2026-12-18",
@@ -87,7 +132,8 @@
   "known_gaps": [
     "No publicly available Telugu-isolated benchmark result found for any Claude model.",
     "No benchmark surveyed tests classical/literary/devotional-register Telugu (Puranas, Shatakalu, Keerthanas, etc.) \u2014 all existing benchmarks skew toward modern/conversational/exam-style/news-register Telugu.",
-    "Cross-source numbers are not directly comparable: different benchmarks, task types, and model versions. Trend tracking must be done per-benchmark, not as a single unified 'Telugu score.'"
+    "Cross-source numbers are not directly comparable: different benchmarks, task types, and model versions. Trend tracking must be done per-benchmark, not as a single unified 'Telugu score.'",
+    "No published chrF++/BLEU score for GPT-4o, Gemini (1.5 or 2.x), or any Claude model on IN22 or FLORES-200 for Telugu was found as of 2026-12-26 \u2014 the historical MT trend line currently stops at GPT-4 (2024); nobody appears to have re-run the newer frontier models through these specific benchmarks and published Telugu-specific numbers."
   ],
   "benchmarks_tracked": [
     {"name": "MILU", "task_type": "Multi-domain exam-style MCQ", "telugu_coverage": "yes, aggregate only", "link": "https://github.com/AI4Bharat/MILU"},
@@ -96,6 +142,8 @@
     {"name": "BELEBELE", "task_type": "Reading comprehension MCQ (human-written, FLORES-200-based)", "telugu_coverage": "yes, aggregate only", "link": "https://github.com/facebookresearch/belebele"},
     {"name": "FLORES-200 / FLORES+", "task_type": "Machine translation (BLEU/chrF)", "telugu_coverage": "yes, aggregate only", "link": "https://github.com/facebookresearch/flores"},
     {"name": "HinTel-AlignBench", "task_type": "Vision-language QA", "telugu_coverage": "yes, Telugu-isolated", "link": "https://arxiv.org/abs/2511.15183"},
-    {"name": "Indic LLM Arena", "task_type": "Crowdsourced human-preference arena, incl. code-switching", "telugu_coverage": "unconfirmed detail", "link": "https://www.analyticsvidhya.com/blog/2025/11/indic-llm-arena/"}
+    {"name": "Indic LLM Arena", "task_type": "Crowdsourced human-preference arena, incl. code-switching", "telugu_coverage": "unconfirmed detail", "link": "https://www.analyticsvidhya.com/blog/2025/11/indic-llm-arena/"},
+    {"name": "IN22-Gen / IN22-Conv", "task_type": "Machine translation, general + conversational domain (chrF++)", "telugu_coverage": "yes, Telugu-isolated", "link": "https://arxiv.org/abs/2305.16307"},
+    {"name": "NTREX", "task_type": "Machine translation, news domain (chrF++/BLEU)", "telugu_coverage": "yes, Telugu-isolated", "link": "https://github.com/MicrosoftTranslator/NTREX"}
   ]
 }
