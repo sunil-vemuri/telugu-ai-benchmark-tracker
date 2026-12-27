@@ -353,7 +353,7 @@
         <li>Most published numbers are <strong>Indic-language aggregates</strong>, not Telugu-specific. Only one benchmark found so far isolates Telugu directly: <a href="https://arxiv.org/abs/2511.15183">HinTel-AlignBench</a> (Nov 2025), reporting a <strong>5.5-point accuracy gap vs. English</strong> on vision-language tasks.</li>
         <li>On the aggregates that exist: GPT-4o leads MILU (72% across 11 Indic languages); Gemini edges out GPT-4o specifically on Telugu&harr;English translation in one 2025 study.</li>
         <li><strong>New this edition &mdash; a real historical trend line:</strong> on IN22-Gen (chrF++, English&harr;Telugu), GPT-3.5-Turbo (2023) scored 34.3/46.5, GPT-4 (2024) scored ~41/~56 &mdash; a genuine ~7&ndash;10 point gain between model generations. Both still trail IndicTrans2, a dedicated Indic translation model, by 10+ points.</li>
-        <li><strong>No public Telugu-specific benchmark result exists for any Claude model</strong>, and no one appears to have published a GPT-4o/Gemini/Claude chrF++ score on IN22 or FLORES-200 for Telugu &mdash; the MT trend line above currently stops at GPT-4. The only Claude/Telugu news found is a product feature (voice mode + dictation added Telugu, Dec 2026) &mdash; not a quality evaluation.</li>
+        <li><strong>Gap closed &mdash; we now have a Claude Telugu-isolated result.</strong> The Language Mosaic Foundation's Multilingual LLM Leaderboard (new find this edition, data dated 11 Dec 2026) gives direct FLORES-200 chrF++ scores for Telugu across 15 current flagship models, including <strong>Claude Opus 5.5 (53.2 chrF++) and Claude Fable 5.2 (53.1 chrF++)</strong>, and OpenAI's current flagship GPT-6 Astra (49.0). Only 3 of 15 clear the site's "strong support" bar (chrF++&nbsp;&ge;&nbsp;54): Muse Wonder, Muse Spark, Gemini 4 Carbon. Even the best still trails IndicTrans2's dedicated-MT score (59.4).</li>
         <li><strong>No benchmark tests classical or literary Telugu</strong> &mdash; Puranas, Shatakalu, Keerthanas. Every benchmark surveyed uses modern, conversational, or exam-style text.</li>
       </ul>
     </section>
@@ -402,11 +402,11 @@
               <td><span class="pill pill-low">Unconfirmed</span></td>
             </tr>
             <tr>
-              <td>Claude (any model)</td>
-              <td>&mdash;</td>
-              <td>&mdash;</td>
-              <td>No public result found</td>
-              <td>&mdash;</td>
+              <td>FLORES-200 <span class="foot-note">(via Language Mosaic)</span></td>
+              <td>Telugu, En&rarr;Telugu, 15 flagship models</td>
+              <td>Muse Wonder (best) &hellip; <strong>Claude Opus 5.5</strong> &hellip; <strong>Claude Fable 5.2</strong> &hellip; MiniMax M3 (worst)</td>
+              <td class="num">55.0 &hellip; 53.2 &hellip; 53.1 &hellip; 48.5 chrF++</td>
+              <td><span class="pill pill-high">Isolated</span></td>
             </tr>
           </tbody>
         </table>
@@ -458,18 +458,45 @@
       </div>
       <p class="foot-note" style="margin-top:10px;">Steady but modest (~1&ndash;2 points/generation) improvement &mdash; much slower than the LLM-side jump above.</p>
 
+      <div class="trend-sub">Telugu machine translation quality, current frontier models (Dec 2026)</div>
+      <p class="trend-sub-note">Found this edition via the <a href="https://languagemosaic.org/">Language Mosaic Foundation</a> &mdash; &ldquo;the coalition for language equity in AI&rdquo; &mdash; whose leaderboard publishes Telugu-isolated FLORES-200 results (chrF++ and pass@1, chrF++&nbsp;&ge;&nbsp;54 &ldquo;strong support&rdquo; threshold), data dated 11 Dec 2026.</p>
+      <div class="card table-scroll">
+        <table>
+          <caption>Flagship models, English&rarr;Telugu. Only 3 of 15 clear the &ldquo;strong support&rdquo; bar (chrF++&nbsp;&ge;&nbsp;54): Muse Wonder, Muse Spark, Gemini 4 Carbon.</caption>
+          <thead><tr><th>Rank</th><th>Model</th><th>Org</th><th class="num">pass@1</th><th class="num">chrF++</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Muse Wonder</td><td>Meta</td><td class="num">57%</td><td class="num">55.0</td></tr>
+            <tr><td>2</td><td>Muse Spark</td><td>Meta</td><td class="num">52%</td><td class="num">54.1</td></tr>
+            <tr><td>3</td><td>Grok 4.7</td><td>xAI</td><td class="num">51%</td><td class="num">53.3</td></tr>
+            <tr><td>4</td><td>Gemini 4 Carbon</td><td>Google</td><td class="num">49%</td><td class="num">54.1</td></tr>
+            <tr><td>4</td><td>Gemini 4 Argon</td><td>Google</td><td class="num">49%</td><td class="num">53.0</td></tr>
+            <tr><td>6</td><td><strong>Claude Opus 5.5</strong></td><td>Anthropic</td><td class="num">48%</td><td class="num"><strong>53.2</strong></td></tr>
+            <tr><td>7</td><td>DeepSeek V4 Pro (0813)</td><td>DeepSeek</td><td class="num">47%</td><td class="num">52.7</td></tr>
+            <tr><td>8</td><td><strong>Claude Fable 5.2</strong></td><td>Anthropic</td><td class="num">46%</td><td class="num"><strong>53.1</strong></td></tr>
+            <tr><td>9</td><td>Qwen3.8 Max Prime</td><td>Alibaba</td><td class="num">43%</td><td class="num">50.5</td></tr>
+            <tr><td>10</td><td>Qwen3.8 Max (0902)</td><td>Alibaba</td><td class="num">42%</td><td class="num">51.0</td></tr>
+            <tr><td>11</td><td>GPT-6 Astra</td><td>OpenAI</td><td class="num">36%</td><td class="num">49.0</td></tr>
+            <tr><td>12</td><td>Kimi K3.1 Pro</td><td>Moonshot AI</td><td class="num">35%</td><td class="num">51.0</td></tr>
+            <tr><td>12</td><td>GLM-5.3 Prime</td><td>Zhipu AI</td><td class="num">35%</td><td class="num">50.3</td></tr>
+            <tr><td>14</td><td>GLM-5.3</td><td>Zhipu AI</td><td class="num">34%</td><td class="num">50.0</td></tr>
+            <tr><td>15</td><td>MiniMax M3</td><td>MiniMax</td><td class="num">26%</td><td class="num">48.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="foot-note" style="margin-top:10px;">Among open-weight models, the best on Telugu &mdash; Gemma 4 31B IT / Gemma 4 26B A4B IT, both 56.6 chrF++ &mdash; outscores every flagship model above (different scoring method for open-weight: one chrF++ per language, not per-sentence pass@1, so treat as directional). All 15 flagship models, and the best open-weight model, still trail IndicTrans2's dedicated-MT FLORES-200 score of 59.4 chrF++. Telugu is classified as &ldquo;resource class 1 of 5&rdquo; (Joshi et al. 2020) by the site &mdash; still among the lower-resourced languages even in this current measurement. This is a single third-party source, new to us this edition &mdash; high confidence on the figures (read directly from the site's table view), not yet independently cross-checked.</p>
+
       <div class="empty-state" style="margin-top:18px;">
-        <strong>The gap we couldn't fill:</strong> no published chrF++/BLEU score for GPT-4o, Gemini (any version), or any Claude model on IN22 or FLORES-200 specifically for Telugu was found. This trend line currently ends at GPT-4 (2024) &mdash; extending it to 2025&ndash;2026 frontier models would require either finding a paper that ran this exact eval, or running it ourselves.
+        <strong>The gap that remains:</strong> IN22-Gen specifically (as opposed to FLORES-200) still has no published chrF++ score for any current-generation model &mdash; that trend line above still stops at GPT-4 (2024).
       </div>
     </section>
 
     <section class="gaps-card">
       <h2>Known gaps &mdash; what's NOT measured</h2>
       <ol>
-        <li>No publicly available Telugu-isolated benchmark result for <strong>any Claude model</strong>.</li>
+        <li><s>No publicly available Telugu-isolated benchmark result for any Claude model.</s> <strong>Resolved this edition</strong> &mdash; see Claude Opus 5.5 / Claude Fable 5.2 above, via Language Mosaic's FLORES-200 leaderboard. Still no Claude result on IN22-Gen specifically.</li>
         <li>No benchmark covers <strong>classical or literary Telugu</strong> &mdash; Puranas, Mahabharata, Bhagavatam, Shatakalu, Keerthanas &mdash; the exact content domain of the Telugu Books Catalog project.</li>
         <li>Cross-benchmark numbers are <strong>not directly comparable</strong>: different task types, scoring methods, and model versions. Treat the snapshot table as directional, not a ranked leaderboard.</li>
-        <li>No published chrF++/BLEU score for GPT-4o, Gemini, or any Claude model on IN22 or FLORES-200 for Telugu &mdash; the MT historical trend line above currently stops at GPT-4 (2024).</li>
+        <li>IN22-Gen specifically still has no published chrF++ score for any current-generation model (GPT-6 Astra, Gemini 4, Claude Opus 5.5/Fable 5.2) &mdash; that historical trend line stops at GPT-4 (2024).</li>
       </ol>
     </section>
 
@@ -494,7 +521,7 @@
         </div>
         <div class="tracked-row">
           <span class="name"><a href="https://github.com/facebookresearch/flores">FLORES-200 / FLORES+</a></span>
-          <span class="task">Machine translation (BLEU/chrF) &middot; Telugu: aggregate only</span>
+          <span class="task">Machine translation (BLEU/chrF) &middot; Telugu: <strong>isolated</strong> for flagship models via Language Mosaic (Dec 2026); aggregate only elsewhere</span>
         </div>
         <div class="tracked-row">
           <span class="name"><a href="https://arxiv.org/abs/2511.15183">HinTel-AlignBench</a></span>
@@ -519,6 +546,10 @@
       <h2>Sources monitored each refresh</h2>
       <p class="trend-intro">We looked at running our own recurring benchmark (translating/testing across a fixed roster of models and languages, monthly, ourselves) to close gaps like the one above. At the scope discussed &mdash; 2 benchmark types, 5&ndash;6 models, ~25&ndash;30 languages, monthly &mdash; that would run several hundred to low thousands of dollars a month in API cost plus real orchestration effort, so for now we monitor institutes already doing adjacent recurring work instead, and fold their output into this monthly refresh. We'll revisit self-running (narrow, gap-filling only) if these sources stop covering what we need.</p>
       <div class="tracked-list">
+        <div class="tracked-row">
+          <span class="name"><a href="https://languagemosaic.org/leaderboard">Language Mosaic Foundation</a></span>
+          <span class="task"><strong>New lead source this edition</strong> &middot; recurring, methodologically serious, Telugu-isolated FLORES-200 evaluation &middot; closed our Claude gap on first look</span>
+        </div>
         <div class="tracked-row">
           <span class="name"><a href="https://ai4bharat.iitm.ai/blog/indic-llm-arena/">AI4Bharat (IIT Madras)</a></span>
           <span class="task">Indic LLM-Arena snapshot + new GitHub/arXiv releases &middot; source of IndicTrans2/MILU/IN22/IndicXTREME already in this ledger</span>
@@ -546,6 +577,7 @@
         <li><code>ledger.json</code> is append-only: past entries are never edited or deleted on refresh, so it is itself the historical record this report summarizes.</li>
         <li>Where a reported number's exact model identity or language scope was ambiguous in the source material, that's noted explicitly rather than treated as reliable (see the IndicParam row above).</li>
         <li>Historical figures were pulled directly from primary-source PDFs (tables, and, where no table existed, chart bars read visually from a rendered page image) rather than search-engine snippets, which proved unreliable for exact per-language figures buried in large multi-language tables. Any chart-read value is marked &ldquo;~&rdquo;.</li>
+        <li>The Language Mosaic leaderboard's Telugu figures were pulled by driving the live site directly (selecting Telugu in its language filter, reading the resulting table view) rather than scraping the default &ldquo;all languages&rdquo; page, since the per-language breakdown renders client-side and isn't present in the page's static HTML.</li>
       </ul>
     </section>
 
