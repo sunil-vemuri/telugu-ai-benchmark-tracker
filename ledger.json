@@ -135,6 +135,36 @@
     "Cross-source numbers are not directly comparable: different benchmarks, task types, and model versions. Trend tracking must be done per-benchmark, not as a single unified 'Telugu score.'",
     "No published chrF++/BLEU score for GPT-4o, Gemini (1.5 or 2.x), or any Claude model on IN22 or FLORES-200 for Telugu was found as of 2026-12-26 \u2014 the historical MT trend line currently stops at GPT-4 (2024); nobody appears to have re-run the newer frontier models through these specific benchmarks and published Telugu-specific numbers."
   ],
+  "monitored_sources": {
+    "description": "Decision (2026-12-26): rather than self-running benchmarks across many models/languages every month (estimated several hundred to low thousands of dollars/month in API cost at the scope discussed \u2014 monthly, 2 benchmark types, 5-6 models, ~25-30 languages), we monitor a short list of institutes already doing adjacent recurring work, and fold their output into this monthly refresh as named sources to check. Revisit self-running (narrow, gap-filling only) if these sources stop covering our specific gaps.",
+    "sources": [
+      {
+        "name": "AI4Bharat (IIT Madras)",
+        "what_to_check": "Indic LLM-Arena (arena.ai4bharat.org) current standings snapshot; new benchmark releases on their GitHub (github.com/AI4Bharat) and arXiv listing",
+        "why": "Source of IndicTrans2, MILU, IN22, IndicXTREME, IndicIFEval, IndicContextEval already in this ledger; most active group specifically building Indic-language benchmarks, including Telugu",
+        "cadence_note": "Indic LLM-Arena launched Nov 2025 as a live crowd-sourced leaderboard, not yet a dated periodic publication \u2014 we snapshot it ourselves rather than waiting for them to publish a dated report",
+        "link": "https://ai4bharat.iitm.ai/blog/indic-llm-arena/"
+      },
+      {
+        "name": "Microsoft Research India (Sunayana Sitaram's group)",
+        "what_to_check": "New papers on arXiv/ACL Anthology continuing the MEGAVERSE line of work (multilingual/Indic LLM evaluation)",
+        "why": "Authored the MEGAVERSE paper (NAACL 2024) that gave us our only GPT-4 Telugu chrF++ data point so far; an active, credible recurring source for exactly this kind of cross-model, cross-language eval",
+        "link": "https://arxiv.org/abs/2311.07463"
+      },
+      {
+        "name": "Cohere Labs / Aya team",
+        "what_to_check": "Cohere Labs community blog (labscommunity.cohere.com) and new Aya-related papers for Telugu-inclusive multilingual benchmark results",
+        "why": "Publishes its own periodic multilingual benchmark research that includes Telugu (e.g. a 2026 children's-AI-companion benchmark scoring Telugu at 10-25% for strong models); industry lab with ongoing incentive to keep measuring this",
+        "link": "https://labscommunity.cohere.com/blog/2026/talking-to-a-four-year-old/"
+      },
+      {
+        "name": "Third-party Indic LLM leaderboards (indicllms.com, CognitiveLab's Indic LLM Leaderboard, llmleaderboard.in)",
+        "what_to_check": "Periodic snapshots mentioning Telugu, for directional cross-checking only",
+        "why": "Publish frequently and include Telugu, but methodology is unverified and some are commercially adjacent (e.g. promote specific vendors) \u2014 never treat as a primary source, confidence capped at medium/low",
+        "link": "https://indicllms.com/"
+      }
+    ]
+  },
   "benchmarks_tracked": [
     {"name": "MILU", "task_type": "Multi-domain exam-style MCQ", "telugu_coverage": "yes, aggregate only", "link": "https://github.com/AI4Bharat/MILU"},
     {"name": "IndicGenBench", "task_type": "Generative: QA, summarization, translation", "telugu_coverage": "yes, aggregate only", "link": "https://arxiv.org/abs/2404.16816"},

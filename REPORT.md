@@ -76,6 +76,19 @@ Dedicated MT systems show steady but modest (~1-2 points/generation) improvement
 | [IN22-Gen / IN22-Conv](https://arxiv.org/abs/2305.16307) | Machine translation (chrF++), general + conversational | **Yes, Telugu-isolated** |
 | [NTREX](https://github.com/MicrosoftTranslator/NTREX) | Machine translation (chrF++/BLEU), news domain | **Yes, Telugu-isolated** |
 
+## Sources monitored each refresh
+
+We looked into running our own recurring benchmark (translating/testing across a fixed roster of models and languages, monthly, ourselves) to close gaps like the one above. At the scope discussed (2 benchmark types, 5-6 models, ~25-30 languages, monthly) that would run several hundred to low thousands of dollars a month in API cost plus real orchestration effort — so for now we monitor institutes already doing adjacent recurring work instead, and fold their output into this monthly refresh. We'll revisit self-running (narrow, gap-filling only) if these sources stop covering what we need.
+
+| Source | What we check | Why |
+|---|---|---|
+| [AI4Bharat (IIT Madras)](https://ai4bharat.iitm.ai/blog/indic-llm-arena/) | Indic LLM-Arena standings snapshot; new benchmark releases on GitHub/arXiv | Source of IndicTrans2, MILU, IN22, IndicXTREME already in this ledger; most active Indic-benchmark group |
+| [Microsoft Research India](https://arxiv.org/abs/2311.07463) (Sitaram et al.) | New papers continuing the MEGAVERSE line of multilingual LLM evaluation | Gave us our only GPT-4 Telugu chrF++ data point so far |
+| [Cohere Labs / Aya team](https://labscommunity.cohere.com/blog/2026/talking-to-a-four-year-old/) | Blog + papers for Telugu-inclusive multilingual results | Publishes its own periodic multilingual benchmark research that includes Telugu |
+| [indicllms.com](https://indicllms.com/) and similar third-party leaderboards | Periodic snapshots mentioning Telugu, directional cross-check only | Frequent and Telugu-inclusive, but methodology unverified / some commercially adjacent — never a primary source |
+
+Funding/partnership path (not pursued yet, noted for future reference): Bhashini Mission (MeitY), Nilekani Philanthropies, and EkStep Foundation already fund AI4Bharat's benchmark work directly and would be the natural institutes to approach if we ever want a properly resourced, larger-scale version of this tracking effort.
+
 ## Methodology & caveats
 
 - This report is produced via periodic web research, not first-party reproduction of each benchmark — numbers are as reported by their original authors/papers, linked at the source.
